@@ -1,0 +1,80 @@
+<!--
+  Ghost mascot — single SVG rig, state layers toggled by JS.
+  All strokes match the deck's ink color and weight (2.5px, round caps).
+  Five state layers: idle | curious | aha | worried | pointing.
+  Only the active state layer is visible at any time.
+  No fill colours except the ghost body (--paper) to stay on-brand.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" overflow="visible"
+     stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+     fill="none">
+
+  <!-- ── Base body (always visible) ─────────────────── -->
+  <g class="ghost-base">
+    <!-- Body blob: slightly asymmetric to feel hand-drawn -->
+    <path fill="var(--paper)"
+      d="M20 75 Q 16 45 26 30 Q 35 15 50 14 Q 65 15 74 30 Q 84 45 80 75
+         Q 75 80 70 74 Q 65 80 60 74 Q 55 80 50 74
+         Q 45 80 40 74 Q 35 80 30 74 Q 25 80 20 75 Z"
+    />
+    <!-- Eyes -->
+    <circle cx="39" cy="46" r="4" fill="var(--ink)" stroke="none"/>
+    <circle cx="61" cy="46" r="4" fill="var(--ink)" stroke="none"/>
+    <!-- Eye shine dots -->
+    <circle cx="41" cy="44" r="1.5" fill="var(--paper)" stroke="none"/>
+    <circle cx="63" cy="44" r="1.5" fill="var(--paper)" stroke="none"/>
+  </g>
+
+  <!-- ── STATE: idle ──────────────────────────────────
+       Simple slight smile. Default resting expression. -->
+  <g class="ghost-state ghost-state-idle">
+    <path d="M 43 58 Q 50 64 57 58"/>
+  </g>
+
+  <!-- ── STATE: curious ──────────────────────────────
+       Tilted mouth (slight '?'-shaped line) + tiny ? bubble. -->
+  <g class="ghost-state ghost-state-curious" display="none">
+    <path d="M 43 58 Q 47 55 53 58 Q 55 60 53 62"/>
+    <circle cx="53" cy="65" r="1.5" fill="var(--ink)" stroke="none"/>
+    <!-- Question mark bubble -->
+    <circle cx="78" cy="22" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M 75 18 Q 75 14 78 14 Q 82 14 82 18 Q 82 22 78 24" stroke="var(--red)" stroke-width="2.5"/>
+    <circle cx="78" cy="27" r="1.5" fill="var(--red)" stroke="none"/>
+  </g>
+
+  <!-- ── STATE: aha ───────────────────────────────────
+       Big grin + lightbulb above head. -->
+  <g class="ghost-state ghost-state-aha" display="none">
+    <path d="M 42 57 Q 50 66 58 57 Z" fill="var(--red)" stroke="var(--red)" stroke-width="1"/>
+    <!-- Lightbulb -->
+    <circle cx="50" cy="6" r="7" stroke="var(--red)" stroke-width="2.2"/>
+    <path d="M 47 12 L 47 16 M 53 12 L 53 16 M 47 16 L 53 16" stroke="var(--red)" stroke-width="2"/>
+    <!-- Sparkle lines -->
+    <path d="M 26 8 L 22 4 M 74 8 L 78 4 M 24 14 L 18 14 M 76 14 L 82 14" stroke="var(--red)" stroke-width="1.8"/>
+  </g>
+
+  <!-- ── STATE: worried ──────────────────────────────
+       Furrowed brows + squiggly worried mouth + ! bubble. -->
+  <g class="ghost-state ghost-state-worried" display="none">
+    <!-- Brow furrows -->
+    <path d="M 33 38 L 43 41" stroke-width="2.8"/>
+    <path d="M 67 38 L 57 41" stroke-width="2.8"/>
+    <!-- Wavy worried mouth -->
+    <path d="M 42 61 Q 46 57 50 61 Q 54 65 58 61"/>
+    <!-- ! bubble -->
+    <circle cx="78" cy="22" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M 78 16 L 78 25" stroke="var(--red)" stroke-width="2.5"/>
+    <circle cx="78" cy="29" r="1.8" fill="var(--red)" stroke="none"/>
+  </g>
+
+  <!-- ── STATE: pointing ─────────────────────────────
+       Enthusiastic grin + arm/hand pointing right. -->
+  <g class="ghost-state ghost-state-pointing" display="none">
+    <path d="M 42 57 Q 50 65 58 57 Z" fill="var(--red)" stroke="var(--red)" stroke-width="1"/>
+    <!-- Arm extending right -->
+    <path d="M 78 62 Q 90 58 104 55" stroke-width="2.5"/>
+    <!-- Hand / arrowhead -->
+    <path d="M 98 50 L 104 55 L 98 60" stroke-width="2.5"/>
+  </g>
+
+</svg>

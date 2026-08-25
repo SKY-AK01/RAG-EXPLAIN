@@ -1,0 +1,23 @@
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.vscode/*.code-workspace
+
+# Agent config (keep mcp_config.json out if it has keys)
+.agents/
+
+# Misc
+*.log
+*.tmp

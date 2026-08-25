@@ -1,0 +1,278 @@
+/* ─── Fonts ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap');
+
+/* ─── Tokens (pulled from RAG_Deck_Merged.html) ─────────*/
+:root {
+  --paper: #ffffff;
+  --cream: #ffc900;
+  --ink: #000000;
+  --muted: #333333;
+  --red: #e8320a;
+  --softred: #fff0ec;
+  --green: #b185fa;
+  --softgrn: #ede5ff;
+}
+
+/* ─── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #000;
+  display: grid; place-items: center;
+}
+
+/* ─── Stage — fills the full viewport, no border/shadow frame ────── */
+.stage {
+  width: 1680px;
+  height: 945px;
+  position: absolute;
+  left: 50%; top: 50%;
+  margin-left: -840px;
+  margin-top:  -472.5px;
+  transform: scale(var(--scale, 1));
+  transform-origin: center center;
+  background: var(--paper);
+  border: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* grid overlay — gives the paper texture */
+.stage::before { display: none; }
+
+/* ─── Typography (Manrope, 2 weights only) ───────────── */
+body { font-family: 'Manrope', sans-serif; color: var(--ink); }
+
+h1 {
+  font-size: 80px; font-weight: 800;
+  line-height: .95; letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: #000; margin: 0 0 24px;
+}
+h2 {
+  font-size: 50px; font-weight: 800;
+  line-height: 1.05; letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #000; margin: 0 0 18px;
+}
+h3 {
+  font-size: 30px; font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #000; margin: 0 0 12px;
+}
+p {
+  font-size: 20px; line-height: 1.45;
+  color: var(--muted); margin: 0 0 14px;
+  max-width: 100%;
+}
+strong { font-weight: 700; color: var(--ink); }
+.red   { color: var(--red); }
+.green { color: var(--green); }
+
+/* ─── Slide shell ────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0;
+  padding: 56px 72px 72px;
+  opacity: 0; visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity .5s ease, transform .5s ease, visibility .5s;
+  z-index: 1;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1; visibility: visible;
+  transform: none;
+  z-index: 2;
+}
+.v-center { justify-content: center; }
+
+/* ─── Beat reveal ────────────────────────────────────── */
+.beat {
+  opacity: 0;
+  visibility: hidden;
+}
+.beat.revealed {
+  opacity: 1;
+  visibility: visible;
+}
+.beat.dimmed { opacity: .22; }
+
+/* ─── Cards / Boxes ──────────────────────────────────── */
+.box {
+  background: #fff;
+  border: 4px solid #000;
+  padding: 28px 30px;
+  box-shadow: 6px 6px 0 #000;
+  border-radius: 4px;
+  position: relative;
+}
+.box.cream   { background: var(--cream); }
+.box.redbox  { background: var(--softred); }
+.box.greenbox{ background: var(--softgrn); }
+
+/* ─── Icon sizing (inline <use> icons) ───────────────── */
+.icon svg {
+  width: 48px; height: 48px;
+  stroke: var(--red);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* ─── Pipeline / arch helpers ────────────────────────── */
+.arch-pill {
+  border: 4px solid #000;
+  background: #fff;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 18px;
+  display: inline-block;
+  border-radius: 4px;
+}
+.arch-lane {
+  border: 4px solid #000;
+  padding: 24px 28px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 6px 6px 0 #000;
+}
+.arch-lane.offline { background: var(--cream); }
+.arch-lane.online  { background: var(--softred); }
+
+/* ─── Scribble / annotation label ───────────────────── */
+.scribble {
+  display: inline-block;
+  border: 4px solid #000;
+  background: var(--cream);
+  padding: 6px 18px;
+  box-shadow: 6px 6px 0 #000;
+  transform: rotate(-1.5deg);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ─── Example / code boxes ───────────────────────────── */
+.eg-box {
+  border: 4px solid #000;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 16px;
+  font-family: monospace;
+  font-size: 18px;
+  line-height: 1.4;
+  box-shadow: 6px 6px 0 #000;
+}
+.eg-box.accent { border-color: var(--red); color: var(--red); }
+.eg-arrow {
+  font-size: 28px; font-weight: 800;
+  color: var(--red); align-self: center;
+}
+
+/* Dashed "why not?" note panel */
+.note-panel {
+  border: 1.5px dashed rgba(201,56,50,.35);
+  border-radius: 10px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,.55);
+}
+.note-panel p { font-size: 19px; color: var(--muted); margin: 0; }
+.note-q { color: var(--red); font-weight: 700; }
+
+/* ─── Ghost container ────────────────────────────────── */
+#ghost-container {
+  position: absolute;
+  bottom: 52px; right: 52px;
+  width: 76px; height: 76px;
+  z-index: 50;
+  pointer-events: none;
+  /* Ghost temporarily paused */
+  display: none;
+}
+#ghost-container svg { width: 100%; height: 100%; overflow: visible; }
+
+/* ─── Chrome UI ──────────────────────────────────────── */
+.progress-bar {
+  position: absolute; top: 0; left: 0;
+  height: 6px; background: var(--red);
+  width: 0%; z-index: 30;
+  transition: width .3s ease;
+}
+.chrome-footer {
+  position: absolute; bottom: 26px; left: 72px; right: 72px;
+  display: flex; justify-content: space-between;
+  z-index: 30;
+  font-weight: 700; font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.stage-control {
+  position: absolute; z-index: 40;
+  border: 3px solid #000;
+  background: rgba(255,255,255,.62);
+  color: var(--muted);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: .2s ease;
+  font-family: 'Manrope', sans-serif;
+}
+.stage-control:hover {
+  color: var(--ink);
+  background: rgba(255,255,255,.84);
+  border-color: rgba(27,25,22,.32);
+}
+.stage-control.edge-nav {
+  top: 50%; transform: translateY(-50%);
+  width: 32px; height: 80px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800;
+  opacity: .7;
+}
+.stage-control.edge-nav.left  { left: 16px; }
+.stage-control.edge-nav.right { right: 16px; }
+
+/* ─── Layout utilities ───────────────────────────────── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.flex-row { display: flex; gap: 28px; align-items: flex-start; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.text-center { text-align: center; }
+.mt-sm { margin-top: 16px; }
+.mt-md { margin-top: 28px; }
+.mt-lg { margin-top: 44px; }
+.mb-sm { margin-bottom: 16px; }
+.mb-md { margin-bottom: 28px; }
+
+/* ─── Slide title (eyebrow label above h2) ───────────── */
+.slide-eyebrow {
+  font-size: 14px; font-weight: 800;
+  color: #fff;
+  background: #000;
+  display: inline-block;
+  padding: 4px 12px;
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+}
+.slide-title {
+  font-size: 50px; font-weight: 800;
+  letter-spacing: -.04em;
+  color: var(--ink); margin-bottom: 20px;
+}
+
+/* Naive→Why→Payoff template helpers */
+.beat-naive { }
+.beat-why   { }
+.beat-payoff{ }
+
+/* ─── Reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

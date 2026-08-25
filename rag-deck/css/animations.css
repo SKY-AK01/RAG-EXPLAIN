@@ -1,0 +1,111 @@
+/* ─── Beat: Fade + Rise ──────────────────────────────── */
+/*
+  Every .beat starts hidden (opacity:0, visibility:hidden — set in base.css).
+  When .revealed is added, this animation fires once.
+*/
+@keyframes fadeRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.beat.revealed {
+  animation: fadeRise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ─── Icon Draw-On ───────────────────────────────────── */
+/*
+  Applied to <svg class="draw-on"> or <use class="draw-on"> wrappers.
+  Every <path>, <ellipse>, <circle>, <rect> inside gets its stroke drawn on.
+  JS calls getTotalLength() per element and sets stroke-dasharray dynamically;
+  we animate stroke-dashoffset to 0.
+  
+  Fallback: if JS skips the length calculation, use a large dasharray so it
+  still animates (though timing may be slightly off for very short paths).
+*/
+@keyframes drawOn {
+  from { stroke-dashoffset: var(--path-len, 600); }
+  to   { stroke-dashoffset: 0; }
+}
+
+.draw-on path,
+.draw-on circle,
+.draw-on ellipse,
+.draw-on rect,
+.draw-on polyline,
+.draw-on line {
+  stroke-dasharray:  var(--path-len, 600);
+  stroke-dashoffset: var(--path-len, 600);
+  animation: drawOn 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Stagger each successive element slightly */
+.draw-on path:nth-child(2)    { animation-delay: 0.05s; }
+.draw-on path:nth-child(3)    { animation-delay: 0.10s; }
+.draw-on path:nth-child(4)    { animation-delay: 0.15s; }
+.draw-on circle:nth-child(2)  { animation-delay: 0.05s; }
+.draw-on rect:nth-child(2)    { animation-delay: 0.07s; }
+.draw-on rect:nth-child(3)    { animation-delay: 0.13s; }
+
+/* ─── Ghost Animations ───────────────────────────────── */
+
+/* Idle: gentle vertical bob, continuous */
+@keyframes ghostBob {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Curious: tilt left */
+@keyframes ghostTilt {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-12deg); }
+}
+
+/* Aha: small bounce up */
+@keyframes ghostAha {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-14px) scale(1.06); }
+  70%  { transform: translateY(0) scale(0.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Worried: quick horizontal shake */
+@keyframes ghostWorry {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-5px); }
+  40%  { transform: translateX(5px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+/* Pointing: lean right */
+@keyframes ghostLean {
+  0%   { transform: rotate(0deg) translateX(0); }
+  100% { transform: rotate(10deg) translateX(6px); }
+}
+
+/* Apply to ghost container based on active state class */
+#ghost-container.state-idle    { animation: ghostBob    3s ease-in-out infinite; }
+#ghost-container.state-curious { animation: ghostTilt   0.3s ease-out forwards, ghostBob 3s 0.3s ease-in-out infinite; }
+#ghost-container.state-aha     { animation: ghostAha    0.6s cubic-bezier(0.2,0.8,0.2,1) forwards; }
+#ghost-container.state-worried { animation: ghostWorry  0.5s ease-in-out; }
+#ghost-container.state-pointing{ animation: ghostLean   0.3s ease-out forwards, ghostBob 3s 0.3s ease-in-out infinite; }
+
+/* ─── Slide in/out transition ─────────────────────────── */
+/* (slide opacity + translateY already defined in base.css .slide / .slide.active)  */
+/* Nothing extra needed — the CSS transition handles cross-fade. */
+
+/* ─── Subtle node animations (pipeline diagrams) ───────── */
+@keyframes subtlePulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes subtleBounce {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+.node-active { animation: subtlePulse 0.45s ease-out; }
+.node-bounce { animation: subtleBounce 0.45s ease-out; }
